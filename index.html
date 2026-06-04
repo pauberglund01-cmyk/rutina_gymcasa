@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#ff5c3a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Rutina 💪">
+<title>Rutina Tronc Superior</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+:root{
+  --bg:#0f0f13;--surface:#1a1a22;--card:#222230;
+  --accent:#ff5c3a;--accent2:#ffb347;--green:#4ecb71;
+  --blue:#4a9eff;--text:#f0eee8;--muted:#7a7a8a;--border:#2e2e3e;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 20px);
+}
+html,body{height:100%;overflow:hidden;}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--bg);color:var(--text);
+  display:flex;flex-direction:column;
+  padding-top:var(--safe-top);
+  padding-bottom:var(--safe-bottom);
+}
+
+/* HEADER */
+.header{
+  padding:14px 16px 10px;
+  background:var(--bg);
+  border-bottom:1px solid var(--border);
+  flex-shrink:0;
+}
+.header h1{font-family:'Bebas Neue',sans-serif;font-size:1.7rem;letter-spacing:2px;color:var(--accent);line-height:1;}
+.header .subtitle{color:var(--muted);font-size:0.72rem;letter-spacing:0.5px;margin-top:2px;}
+
+/* BOTTOM NAV */
+.bottom-nav{
+  display:flex;
+  background:var(--surface);
+  border-top:1px solid var(--border);
+  flex-shrink:0;
+}
+.nav-btn{
+  flex:1;display:flex;flex-direction:column;align-items:center;
+  padding:10px 4px 8px;
+  background:transparent;border:none;color:var(--muted);
+  font-family:'DM Sans',sans-serif;font-size:0.65rem;font-weight:600;
+  text-transform:uppercase;letter-spacing:0.5px;cursor:pointer;
+  transition:color 0.2s;gap:3px;
+}
+.nav-btn .icon{font-size:1.4rem;}
+.nav-btn.active{color:var(--accent);}
+.nav-btn.active .icon{filter:drop-shadow(0 0 6px var(--accent));}
+
+/* MAIN SCROLL AREA */
+.main{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding:14px 14px 8px;}
+
+/* SECTIONS */
+.section{display:none;}
+.section.active{display:block;}
+
+/* PROGRESS */
+.progress-wrap{
+  background:var(--surface);border-radius:10px;
+  border:1px solid var(--border);padding:10px 14px;
+  margin-bottom:14px;display:flex;align-items:center;gap:12px;
+}
+.progress-bar-outer{flex:1;height:8px;background:var(--border);border-radius:4px;overflow:hidden;}
+.progress-bar-inner{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:4px;transition:width 0.4s ease;width:0%;}
+.progress-label{font-family:'Bebas Neue',sans-serif;font-size:1rem;color:var(--accent2);letter-spacing:1px;min-width:36px;text-align:right;}
+
+/* ROUND BAR */
+.round-bar{
+  display:flex;align-items:center;justify-content:space-between;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:10px;padding:8px 14px;margin-bottom:14px;
+}
+.round-info{font-size:0.8rem;color:var(--muted);}
+.round-info strong{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:var(--accent2);letter-spacing:1px;}
+.round-info .done-c{color:var(--green);}
+.btn-next-round{
+  padding:6px 14px;border-radius:8px;border:1.5px solid var(--accent);
+  background:transparent;color:var(--accent);
+  font-family:'DM Sans',sans-serif;font-weight:700;font-size:0.75rem;cursor:pointer;
+  text-transform:uppercase;letter-spacing:0.5px;
+  active:background:var(--accent);
+}
+
+/* REST SECTION */
+.rest-section{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin-bottom:14px;}
+.rest-title{font-size:0.65rem;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:8px;}
+.rest-btns{display:flex;gap:6px;flex-wrap:wrap;}
+.rest-btn{
+  padding:7px 13px;border-radius:20px;border:1.5px solid var(--border);
+  background:transparent;color:var(--text);font-size:0.78rem;
+  font-family:'DM Sans',sans-serif;font-weight:600;cursor:pointer;
+  transition:all 0.2s;min-height:36px;
+}
+.rest-btn.active-rest{border-color:var(--blue);color:var(--blue);background:rgba(74,158,255,0.1);}
+#rest-display{display:none;align-items:center;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid var(--border);}
+.rest-countdown{font-family:'Bebas Neue',sans-serif;font-size:2.2rem;color:var(--blue);letter-spacing:2px;}
+.rest-label{font-size:0.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;}
+.btn-stop-rest{padding:6px 12px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--muted);font-size:0.75rem;cursor:pointer;margin-left:auto;}
+
+/* EXERCISE CARDS */
+.exercise-card{
+  background:var(--card);border:1.5px solid var(--border);
+  border-radius:14px;margin-bottom:10px;overflow:hidden;
+  transition:border-color 0.2s;
+}
+.exercise-card.done{opacity:0.45;border-color:var(--green);}
+.exercise-card.active-card{border-color:var(--accent);}
+.card-header{display:flex;align-items:center;gap:10px;padding:13px 14px;cursor:pointer;user-select:none;}
+.ex-num{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:var(--accent);min-width:28px;}
+.ex-info{flex:1;min-width:0;}
+.ex-name{font-weight:600;font-size:0.92rem;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.ex-meta{display:flex;gap:5px;flex-wrap:wrap;}
+.tag{background:var(--surface);border-radius:4px;padding:2px 7px;font-size:0.65rem;color:var(--muted);border:1px solid var(--border);}
+.tag.muscle{color:var(--blue);border-color:rgba(74,158,255,0.3);}
+.tag.tool-goma{color:var(--accent2);border-color:rgba(255,179,71,0.3);}
+.tag.tool-flexio{color:var(--green);border-color:rgba(78,203,113,0.3);}
+.check-btn{
+  width:36px;height:36px;border-radius:50%;
+  border:2px solid var(--muted);background:transparent;color:var(--muted);
+  font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:all 0.2s;flex-shrink:0;
+}
+.exercise-card.done .check-btn{background:var(--green);border-color:var(--green);color:white;}
+
+/* DETAIL PANEL */
+.card-detail{display:none;padding:0 14px 14px 52px;border-top:1px solid var(--border);padding-top:12px;}
+.card-detail.open{display:block;}
+.card-detail p{font-size:0.8rem;color:#b0afc0;line-height:1.65;margin-bottom:12px;}
+.timer-row{display:flex;align-items:center;gap:8px;}
+.timer-display{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--accent2);min-width:68px;letter-spacing:2px;}
+.btn-timer{padding:8px 14px;border-radius:8px;border:none;font-family:'DM Sans',sans-serif;font-weight:700;font-size:0.75rem;cursor:pointer;text-transform:uppercase;letter-spacing:0.3px;min-height:38px;}
+.btn-start{background:var(--accent);color:white;}
+.btn-reset{background:var(--surface);color:var(--muted);border:1px solid var(--border);}
+
+/* SIMPLE LIST (escalfament / estirament) */
+.simple-list{list-style:none;display:flex;flex-direction:column;gap:9px;}
+.simple-item{
+  background:var(--card);border:1.5px solid var(--border);
+  border-radius:12px;padding:13px 14px;
+  display:flex;align-items:center;gap:12px;cursor:pointer;
+  transition:border-color 0.2s;min-height:52px;
+}
+.simple-item.done-s{border-color:var(--green);opacity:0.45;}
+.simple-icon{font-size:1.3rem;min-width:24px;}
+.simple-text{flex:1;font-size:0.88rem;line-height:1.35;}
+.simple-dur{font-family:'Bebas Neue',sans-serif;font-size:1rem;color:var(--accent2);white-space:nowrap;}
+
+/* FINISH BANNER */
+.finish-banner{
+  display:none;text-align:center;padding:28px 20px;
+  background:linear-gradient(135deg,rgba(78,203,113,0.12),rgba(74,158,255,0.08));
+  border:1.5px solid var(--green);border-radius:14px;margin-top:12px;
+}
+.finish-banner.show{display:block;}
+.finish-banner h2{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--green);margin-bottom:6px;}
+.finish-banner p{color:var(--muted);font-size:0.82rem;line-height:1.5;}
+.btn-finish{margin-top:14px;padding:10px 24px;border-radius:10px;border:none;background:var(--green);color:white;font-family:'DM Sans',sans-serif;font-weight:700;font-size:0.85rem;cursor:pointer;}
+
+/* CONSELL BOX */
+.consell-box{margin-top:14px;padding:10px 13px;background:var(--surface);border-radius:10px;border:1px solid var(--border);}
+.consell-title{font-size:0.65rem;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:4px;}
+.consell-text{font-size:0.8rem;color:#b0afc0;line-height:1.5;}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>Tronc Superior 💪</h1>
+  <div class="subtitle">3 gomes · Flexions · ~25–30 min · 3 rondes</div>
+</div>
+
+<div class="main" id="main-scroll">
+
+  <!-- ESCALFAMENT -->
+  <div id="sec-escalfament" class="section active">
+    <ul class="simple-list">
+      <li class="simple-item" onclick="toggleSimple(this)"><span class="simple-icon">🔄</span><span class="simple-text">Rotacions d'espatlla</span><span class="simple-dur">30"</span></li>
+      <li class="simple-item" onclick="toggleSimple(this)"><span class="simple-icon">🦅</span><span class="simple-text">Braços en creu cap endavant/enrere</span><span class="simple-dur">30"</span></li>
+      <li class="simple-item" onclick="toggleSimple(this)"><span class="simple-icon">🦵</span><span class="simple-text">Flexions de genolls suaus</span><span class="simple-dur">1 min</span></li>
+      <li class="simple-item" onclick="toggleSimple(this)"><span class="simple-icon">🌀</span><span class="simple-text">Mobilitat de canell i colze</span><span class="simple-dur">30"</span></li>
+    </ul>
+    <div class="consell-box">
+      <div class="consell-title">Consell</div>
+      <div class="consell-text">Fes-ho sense pressa. L'escalfament és clau per evitar lesions a les espatlles.</div>
+    </div>
+  </div>
+
+  <!-- CIRCUIT -->
+  <div id="sec-circuit" class="section">
+    <div class="progress-wrap">
+      <div style="font-size:0.65rem;text-transform:uppercase;letter-spacing:1px;color:var(--muted);">Progrés ronda</div>
+      <div class="progress-bar-outer"><div class="progress-bar-inner" id="prog-bar"></div></div>
+      <div class="progress-label" id="prog-label">0/7</div>
+    </div>
+
+    <div class="rest-section">
+      <div class="rest-title">⏱ Descans</div>
+      <div class="rest-btns">
+        <button class="rest-btn" onclick="startRest(30,this)">30"</button>
+        <button class="rest-btn" onclick="startRest(45,this)">45"</button>
+        <button class="rest-btn" onclick="startRest(60,this)">1 min</button>
+        <button class="rest-btn" onclick="startRest(90,this)">Ronda 90"</button>
+      </div>
+      <div id="rest-display">
+        <div class="rest-countdown" id="rest-count">45</div>
+        <div class="rest-label">Descansant…</div>
+        <button class="btn-stop-rest" onclick="stopRest()">✕ Stop</button>
+      </div>
+    </div>
+
+    <div class="round-bar">
+      <div class="round-info">
+        Ronda <strong id="ronda-num">1 / 3</strong>
+        &nbsp;·&nbsp; Fetes: <strong class="done-c" id="rondes-done">0</strong>
+      </div>
+      <button class="btn-next-round" onclick="nextRound()">+ Ronda</button>
+    </div>
+
+    <div id="exercises-list"></div>
+
+    <div class="finish-banner" id="finish-banner">
+      <h2>🎉 Fet!</h2>
+      <p>3 rondes completades.<br>Excel·lent feina, Pau!</p>
+      <button class="btn-finish" onclick="showSection('estirament')">Anar als estiraments →</button>
+    </div>
+  </div>
+
+  <!-- ESTIRAMENT -->
+  <div id="sec-estirament" class="section">
+    <ul class="simple-list">
+      <li class="simple-item" onclick="toggleSimple(this)"><span class="simple-icon">🏠</span><span class="simple-text">Pit a la cantonada (cada costat)</span><span class="simple-dur">30"×2</span></li>
+      <li class="simple-item" onclick="toggleSimple(this)"><span class="simple-icon">💪</span><span class="simple-text">Tríceps per sobre el cap</span><span class="simple-dur">30"×2</span></li>
+      <li class="simple-item" onclick="toggleSimple(this)"><span class="simple-icon">🔄</span><span class="simple-text">Rotació d'espatlla enrere lenta</span><span class="simple-dur">1 min</span></li>
+      <li class="simple-item" onclick="toggleSimple(this)"><span class="simple-icon">🤜</span><span class="simple-text">Bíceps (braç estès, mà enrere)</span><span class="simple-dur">30"×2</span></li>
+      <li class="simple-item" onclick="toggleSimple(this)"><span class="simple-icon">🧘</span><span class="simple-text">Child's Pose</span><span class="simple-dur">1 min</span></li>
+    </ul>
+    <div class="consell-box" style="margin-top:14px;">
+      <div class="consell-title">Consell</div>
+      <div class="consell-text">Respira profundament en cada estirament. No forcis mai fins al dolor.</div>
+    </div>
+  </div>
+
+</div><!-- /main -->
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+  <button class="nav-btn active" id="nav-escalfament" onclick="showSection('escalfament')">
+    <span class="icon">🔥</span>Escalfament
+  </button>
+  <button class="nav-btn" id="nav-circuit" onclick="showSection('circuit')">
+    <span class="icon">⚡</span>Circuit
+  </button>
+  <button class="nav-btn" id="nav-estirament" onclick="showSection('estirament')">
+    <span class="icon">🧘</span>Estirament
+  </button>
+</nav>
+
+<script>
+const exercises=[
+  {num:1,name:"Flexions estàndard",series:"3×10-15",muscle:"Pit, tríceps",tool:"flexio",toolLabel:"Flexions",tip:"Cos recte com una taula. Baixa el pit fins quasi tocar el terra. Colzes a ~45° del cos. Per dificultat extra, passa una goma per l'esquena subjectant els extrems amb les mans."},
+  {num:2,name:"Press de pit amb goma",series:"3×12",muscle:"Pit, delt. ant.",tool:"goma",toolLabel:"Goma",tip:"Goma sota els peus, empeny cap endavant des del pit. Pots fer-ho dempeus o en angle. Usa 1-2 gomes per regular la resistència."},
+  {num:3,name:"Row / Remat d'esquena",series:"3×12",muscle:"Esquena, bíceps",tool:"goma",toolLabel:"Goma",tip:"Trepitja la goma, lleugerament inclinat cap endavant. Tira dels extrems cap als malucs apretant les espàtules al final. Esquena recta sempre."},
+  {num:4,name:"Press d'espatlla",series:"3×12",muscle:"Deltoides, tríceps",tool:"goma",toolLabel:"Goma",tip:"Goma sota els peus, agafa els extrems a nivell d'espatlla i empeny cap amunt. Controla la baixada. 1 o 2 gomes segons la teva força."},
+  {num:5,name:"Flexions diamant",series:"3×8-12",muscle:"Tríceps, pit int.",tool:"flexio",toolLabel:"Flexions",tip:"Mans juntes formant un diamant sota el pit. Colzes a prop del cos en tot moment. Pots posar-te de genolls per reduir la dificultat."},
+  {num:6,name:"Curl de bíceps",series:"3×12",muscle:"Bíceps, braquial",tool:"goma",toolLabel:"Goma",tip:"Goma sota un peu o els dos. Fes curl complet: extensió total a baix, contracció màxima a dalt. Bilateral o alternant cada braç."},
+  {num:7,name:"Elevacions laterals",series:"3×12",muscle:"Deltoides lateral",tool:"goma",toolLabel:"Goma",tip:"Goma sota un peu, braços a ambdós costats. Eleva fins a l'altura de les espatlles. Baixa de manera controlada, sense fer molla."}
+];
+
+let doneMask=new Array(7).fill(false);
+let roundsDone=0,currentRound=1;
+let restInterval=null,restSec=0;
+let timerIntervals={},timerSeconds={};
+let openCard=null;
+
+function renderExercises(){
+  const list=document.getElementById('exercises-list');
+  list.innerHTML='';
+  exercises.forEach((ex,i)=>{
+    const card=document.createElement('div');
+    card.className='exercise-card'+(doneMask[i]?' done':'');
+    card.id='card-'+i;
+    card.innerHTML=`
+      <div class="card-header" onclick="toggleCard(${i})">
+        <div class="ex-num">${String(ex.num).padStart(2,'0')}</div>
+        <div class="ex-info">
+          <div class="ex-name">${ex.name}</div>
+          <div class="ex-meta">
+            <span class="tag">${ex.series}</span>
+            <span class="tag muscle">${ex.muscle}</span>
+            <span class="tag tool-${ex.tool}">${ex.toolLabel}</span>
+          </div>
+        </div>
+        <button class="check-btn" onclick="event.stopPropagation();toggleDone(${i})">${doneMask[i]?'✓':''}</button>
+      </div>
+      <div class="card-detail" id="detail-${i}">
+        <p>${ex.tip}</p>
+        <div class="timer-row">
+          <div class="timer-display" id="timer-${i}">${fmt(timerSeconds[i]||0)}</div>
+          <button class="btn-timer btn-start" onclick="startTimer(${i})">▶ Start</button>
+          <button class="btn-timer btn-reset" onclick="resetTimer(${i})">↺</button>
+        </div>
+      </div>`;
+    list.appendChild(card);
+  });
+  if(openCard!==null){
+    const d=document.getElementById('detail-'+openCard);
+    const c=document.getElementById('card-'+openCard);
+    if(d){d.classList.add('open');c.classList.add('active-card');}
+  }
+  updateProgress();
+}
+
+function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
+
+function toggleCard(i){
+  const detail=document.getElementById('detail-'+i);
+  const card=document.getElementById('card-'+i);
+  if(detail.classList.contains('open')){
+    detail.classList.remove('open');card.classList.remove('active-card');openCard=null;
+  } else {
+    if(openCard!==null){
+      document.getElementById('detail-'+openCard)?.classList.remove('open');
+      document.getElementById('card-'+openCard)?.classList.remove('active-card');
+    }
+    detail.classList.add('open');card.classList.add('active-card');openCard=i;
+    setTimeout(()=>card.scrollIntoView({behavior:'smooth',block:'nearest'}),100);
+  }
+}
+
+function toggleDone(i){
+  doneMask[i]=!doneMask[i];
+  const prev=openCard;
+  renderExercises();
+  openCard=prev;
+  if(openCard!==null){
+    const d=document.getElementById('detail-'+openCard);
+    const c=document.getElementById('card-'+openCard);
+    if(d){d.classList.add('open');c.classList.add('active-card');}
+  }
+  if(doneMask.every(Boolean))document.getElementById('finish-banner').classList.add('show');
+  updateProgress();
+}
+
+function updateProgress(){
+  const count=doneMask.filter(Boolean).length;
+  document.getElementById('prog-bar').style.width=(count/7*100)+'%';
+  document.getElementById('prog-label').textContent=count+'/7';
+}
+
+function nextRound(){
+  if(currentRound>=3){document.getElementById('finish-banner').classList.add('show');return;}
+  roundsDone++;currentRound++;
+  doneMask=new Array(7).fill(false);
+  Object.keys(timerIntervals).forEach(k=>{clearInterval(timerIntervals[k]);});
+  timerIntervals={};timerSeconds={};
+  document.getElementById('ronda-num').textContent=currentRound+' / 3';
+  document.getElementById('rondes-done').textContent=roundsDone;
+  document.getElementById('finish-banner').classList.remove('show');
+  openCard=null;
+  renderExercises();
+  document.getElementById('main-scroll').scrollTop=0;
+}
+
+function startTimer(i){
+  if(timerIntervals[i])return;
+  if(!timerSeconds[i])timerSeconds[i]=0;
+  timerIntervals[i]=setInterval(()=>{
+    timerSeconds[i]++;
+    const d=document.getElementById('timer-'+i);
+    if(d)d.textContent=fmt(timerSeconds[i]);
+  },1000);
+}
+function resetTimer(i){
+  if(timerIntervals[i]){clearInterval(timerIntervals[i]);delete timerIntervals[i];}
+  timerSeconds[i]=0;
+  const d=document.getElementById('timer-'+i);
+  if(d)d.textContent='00:00';
+}
+
+function startRest(sec,btn){
+  document.querySelectorAll('.rest-btn').forEach(b=>b.classList.remove('active-rest'));
+  btn.classList.add('active-rest');
+  if(restInterval)clearInterval(restInterval);
+  restSec=sec;
+  const disp=document.getElementById('rest-display');
+  const count=document.getElementById('rest-count');
+  disp.style.display='flex';
+  count.textContent=restSec;
+  restInterval=setInterval(()=>{
+    restSec--;
+    count.textContent=restSec;
+    if(restSec<=0){
+      clearInterval(restInterval);restInterval=null;
+      disp.style.display='none';
+      btn.classList.remove('active-rest');
+      if(navigator.vibrate)navigator.vibrate([200,100,200]);
+    }
+  },1000);
+}
+function stopRest(){
+  if(restInterval)clearInterval(restInterval);
+  restInterval=null;
+  document.getElementById('rest-display').style.display='none';
+  document.querySelectorAll('.rest-btn').forEach(b=>b.classList.remove('active-rest'));
+}
+
+function toggleSimple(el){el.classList.toggle('done-s');}
+
+function showSection(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('sec-'+id).classList.add('active');
+  document.getElementById('nav-'+id).classList.add('active');
+  document.getElementById('main-scroll').scrollTop=0;
+}
+
+// Service Worker
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+
+renderExercises();
+</script>
+</body>
+</html>
